@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#070B1A">
+  <title>Flappy Dash — BediArcade</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a href="/" class="back-btn">← BediArcade</a>
+      <h1>Flappy Dash</h1>
+      <div class="actions" id="topActions">
+        <button type="button" id="muteBtn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+        <button type="button" id="pauseBtn" class="icon-btn" aria-label="Pause game">⏸</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="gameCanvas" width="900" height="540" aria-label="Flappy Dash game canvas"></canvas>
+
+      <div class="hud">
+        <div class="pill">SCORE <strong id="scoreVal">0</strong></div>
+        <div class="pill gold">🪙 <strong id="coinVal">0</strong></div>
+        <div class="pill">BEST <strong id="bestVal">0</strong></div>
+      </div>
+
+      <div class="overlay" id="startOverlay">
+        <div class="card">
+          <h2>Flappy Dash</h2>
+          <p>Soar above the university skyline with your red scarf! Thread green pipes and snag golden star coins.</p>
+          <p class="hint">Space / ↑ / Click / Tap to Fly</p>
+          <button type="button" id="playBtn" class="btn btn-primary">▶ Take Flight</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="card compact">
+          <h2>Paused</h2>
+          <button type="button" id="resumeBtn" class="btn btn-primary">Resume</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="card">
+          <h2>Crash Landing!</h2>
+          <div class="stats">
+            <div><span>Score</span><strong id="finalScore">0</strong></div>
+            <div><span>Coins</span><strong id="finalCoins">0</strong></div>
+            <div><span>Best</span><strong id="finalBest">0</strong></div>
+          </div>
+          <form id="submitScoreForm" class="score-form">
+            <input type="text" id="playerNameInput" maxlength="24" minlength="2" placeholder="Your arcade tag" required>
+            <button type="submit" id="submitScoreBtn" class="btn btn-secondary">Post</button>
+          </form>
+          <div id="submitStatus" class="status"></div>
+          <div class="btn-row">
+            <button type="button" id="replayBtn" class="btn btn-primary">↻ Fly Again</button>
+            <a href="/" class="btn btn-ghost">Portal</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: bediarcade
+
+resources:
+  - namespace.yaml
+  - leaderboard-pvc.yaml
+  - gateway-configmap.yaml
+  - deployments.yaml
+  - services.yaml
+
+images:
+  - name: bediarcade-gateway
+    newTag: latest
+  - name: bediarcade-campusescape
+    newTag: latest
+  - name: bediarcade-snake
+    newTag: latest
+  - name: bediarcade-flappy
+    newTag: latest
+  - name: bediarcade-shooter
+    newTag: latest
+  - name: bediarcade-brickbreaker
+    newTag: latest
+  - name: bediarcade-skystack
+    newTag: latest
+  - name: bediarcade-leaderboard
+    newTag: latest

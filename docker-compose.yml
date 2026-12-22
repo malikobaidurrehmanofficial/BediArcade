@@ -1,0 +1,95 @@
+name: bediarcade
+
+services:
+  gateway:
+    build:
+      context: ./gateway
+    container_name: bediarcade-gateway
+    ports:
+      - "${APP_PORT:-8080}:80"
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+    # Deliberately NO hard depends_on so gateway stays up for live fault isolation
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/api/health/gateway | grep -q '\"status\":\"ok\"'"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  campusescape:
+    build:
+      context: ./services/campus-escape
+    container_name: bediarcade-campusescape
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+
+  snake:
+    build:
+      context: ./services/neon-snake
+    container_name: bediarcade-snake
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+
+  flappy:
+    build:
+      context: ./services/flappy-dash
+    container_name: bediarcade-flappy
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+
+  shooter:
+    build:
+      context: ./services/space-shooter
+    container_name: bediarcade-shooter
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+
+  brickbreaker:
+    build:
+      context: ./services/brick-breaker
+    container_name: bediarcade-brickbreaker
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+
+  skystack:
+    build:
+      context: ./games/skystack
+    container_name: bediarcade-skystack
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+
+  leaderboard:
+    build:
+      context: ./services/leaderboard
+    container_name: bediarcade-leaderboard
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_FILE=/app/data/scores.json
+    volumes:
+      - leaderboard_data:/app/data
+    networks:
+      - bediarcade-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health | grep -q '\"status\":\"ok\"'"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  leaderboard_data:
+    name: bediarcade_leaderboard_data
+
+networks:
+  bediarcade-net:
+    driver: bridge

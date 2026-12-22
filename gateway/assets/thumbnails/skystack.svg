@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="SkyStack game thumbnail">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="craneYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+
+  <!-- Sun & rays -->
+  <circle cx="1050" cy="145" r="118" fill="#FEF08A" opacity="0.22"/>
+  <circle cx="1050" cy="145" r="76" fill="url(#sunGlow)"/>
+
+  <!-- Distant fluffy clouds -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="180" cy="190" r="46"/><circle cx="228" cy="172" r="56"/><circle cx="282" cy="192" r="42"/>
+    <rect x="172" y="190" width="118" height="44" rx="22"/>
+    <circle cx="960" cy="295" r="40"/><circle cx="1008" cy="278" r="52"/><circle cx="1058" cy="296" r="38"/>
+    <rect x="955" y="295" width="108" height="40" rx="20"/>
+    <circle cx="130" cy="480" r="54"/><circle cx="195" cy="458" r="64"/><circle cx="262" cy="482" r="48"/>
+    <rect x="122" y="482" width="146" height="48" rx="24"/>
+  </g>
+
+  <!-- Birds -->
+  <g fill="none" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round" opacity="0.6">
+    <path d="M 355 155 Q 372 138 388 155 Q 404 138 420 155"/>
+    <path d="M 845 190 Q 858 176 870 190 Q 882 176 894 190"/>
+  </g>
+
+  <!-- Distant mountains -->
+  <polygon points="0,720 0,535 190,410 380,530 560,445 770,545 980,415 1280,520 1280,720" fill="#60A5FA" opacity="0.55"/>
+
+  <!-- City skyline silhouettes -->
+  <g fill="#1E3A8A" opacity="0.45">
+    <rect x="30" y="540" width="95" height="180" rx="4"/>
+    <rect x="145" y="495" width="110" height="225" rx="4"/>
+    <rect x="275" y="560" width="85" height="160" rx="4"/>
+    <rect x="920" y="510" width="115" height="210" rx="4"/>
+    <rect x="1055" y="475" width="105" height="245" rx="4"/>
+    <rect x="1180" y="545" width="80" height="175" rx="4"/>
+  </g>
+
+  <!-- Tower Crane -->
+  <g filter="url(#shadow)">
+    <!-- Mast -->
+    <rect x="1110" y="58" width="38" height="662" fill="#D97706" stroke="#78350F" stroke-width="4"/>
+    <!-- Horizontal boom -->
+    <rect x="410" y="42" width="790" height="34" rx="6" fill="url(#craneYellow)" stroke="#78350F" stroke-width="4"/>
+    <!-- Truss diagonals -->
+    <g stroke="#78350F" stroke-width="4">
+      <line x1="450" y1="42" x2="480" y2="76"/><line x1="510" y1="42" x2="540" y2="76"/>
+      <line x1="570" y1="42" x2="600" y2="76"/><line x1="630" y1="42" x2="660" y2="76"/>
+      <line x1="690" y1="42" x2="720" y2="76"/><line x1="750" y1="42" x2="780" y2="76"/>
+      <line x1="810" y1="42" x2="840" y2="76"/><line x1="870" y1="42" x2="900" y2="76"/>
+      <line x1="930" y1="42" x2="960" y2="76"/><line x1="990" y1="42" x2="1020" y2="76"/>
+    </g>
+    <!-- Trolley -->
+    <rect x="654" y="64" width="60" height="24" rx="6" fill="#1E293B"/>
+  </g>
+
+  <!-- Swinging rope + falling/hanging building block -->
+  <g transform="translate(684, 78) rotate(-14)">
+    <line x1="0" y1="0" x2="0" y2="112" stroke="#1E293B" stroke-width="6"/>
+    <path d="M -16 112 L 16 112 L 0 132 Z" fill="#FACC15" stroke="#78350F" stroke-width="3"/>
+    <!-- Hanging block -->
+    <g filter="url(#shadow)" transform="translate(-108, 128)">
+      <rect width="216" height="84" rx="8" fill="#F43F5E" stroke="#881337" stroke-width="5"/>
+      <rect x="8" y="6" width="200" height="12" rx="4" fill="#FDA4AF" opacity="0.7"/>
+      <!-- Windows -->
+      <rect x="26" y="28" width="38" height="36" rx="5" fill="#E0F2FE" stroke="#881337" stroke-width="3"/>
+      <rect x="89" y="28" width="38" height="36" rx="5" fill="#FEF08A" stroke="#881337" stroke-width="3"/>
+      <rect x="152" y="28" width="38" height="36" rx="5" fill="#E0F2FE" stroke="#881337" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Swing arc indicator -->
+  <path d="M 525 225 Q 684 268 842 225" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 12" opacity="0.75"/>
+
+  <!-- Stacked Colorful Skyscraper Floors -->
+  <g filter="url(#shadow)">
+    <!-- Floor 1 (bottom) -->
+    <rect x="520" y="616" width="240" height="96" rx="6" fill="#7C3AED" stroke="#3B0764" stroke-width="5"/>
+    <g fill="#E0F2FE" stroke="#3B0764" stroke-width="3">
+      <rect x="546" y="642" width="42" height="44" rx="5"/><rect x="619" y="642" width="42" height="44" rx="5"/><rect x="692" y="642" width="42" height="44" rx="5"/>
+    </g>
+    <!-- Floor 2 -->
+    <rect x="530" y="528" width="224" height="88" rx="6" fill="#06B6D4" stroke="#164E63" stroke-width="5"/>
+    <rect x="538" y="534" width="208" height="11" rx="4" fill="#A5F3FC" opacity="0.75"/>
+    <g fill="#FEF08A" stroke="#164E63" stroke-width="3">
+      <rect x="556" y="556" width="38" height="38" rx="5"/><rect x="623" y="556" width="38" height="38" rx="5"/><rect x="690" y="556" width="38" height="38" rx="5"/>
+    </g>
+    <!-- Floor 3 -->
+    <rect x="522" y="440" width="236" height="88" rx="6" fill="#10B981" stroke="#064E3B" stroke-width="5"/>
+    <rect x="530" y="446" width="220" height="11" rx="4" fill="#A7F3D0" opacity="0.75"/>
+    <g fill="#E0F2FE" stroke="#064E3B" stroke-width="3">
+      <rect x="548" y="468" width="40" height="38" rx="5"/><rect x="620" y="468" width="40" height="38" rx="5"/><rect x="692" y="468" width="40" height="38" rx="5"/>
+    </g>
+    <!-- Floor 4 (top placed) -->
+    <rect x="532" y="352" width="220" height="88" rx="6" fill="#F59E0B" stroke="#78350F" stroke-width="5"/>
+    <rect x="540" y="358" width="204" height="11" rx="4" fill="#FDE68A" opacity="0.8"/>
+    <g fill="#FFFFFF" stroke="#78350F" stroke-width="3">
+      <rect x="558" y="380" width="38" height="38" rx="5"/><rect x="623" y="380" width="38" height="38" rx="5"/><rect x="688" y="380" width="38" height="38" rx="5"/>
+    </g>
+  </g>
+
+  <!-- Sparkle PERFECT badge -->
+  <g transform="translate(822, 378) rotate(8)">
+    <rect x="-86" y="-26" width="172" height="52" rx="26" fill="#0F172A" stroke="#FACC15" stroke-width="4"/>
+    <text x="0" y="9" text-anchor="middle" font-family="Segoe UI, Arial Black, sans-serif" font-weight="900" font-size="25" fill="#FACC15">PERFECT!</text>
+  </g>
+
+  <!-- Foreground Title Badge -->
+  <g transform="translate(275, 340)">
+    <text x="0" y="6" text-anchor="middle" font-family="Segoe UI, Impact, Arial Black, sans-serif" font-weight="900" font-size="78" fill="#0F172A" opacity="0.35">SKYSTACK</text>
+    <text x="0" y="0" text-anchor="middle" font-family="Segoe UI, Impact, Arial Black, sans-serif" font-weight="900" font-size="78" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="6" paint-order="stroke">SKYSTACK</text>
+    <text x="0" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="21" letter-spacing="4" fill="#FEF08A" stroke="#0F172A" stroke-width="4" paint-order="stroke">BUILD BEYOND THE CLOUDS</text>
+  </g>
+</svg>

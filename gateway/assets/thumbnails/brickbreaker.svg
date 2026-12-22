@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Brick Breaker game thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B1E"/>
+      <stop offset="50%" stop-color="#11183D"/>
+      <stop offset="100%" stop-color="#1A0B36"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="62%" r="38%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paddleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#7DF9FF"/>
+      <stop offset="100%" stop-color="#00B8D4"/>
+    </radialGradient>
+    <linearGradient id="trailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#00E5FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="bPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF55B8"/><stop offset="100%" stop-color="#C026D3"/>
+    </linearGradient>
+    <linearGradient id="bPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="bBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="bGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="bGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ballGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#38BDF8" stroke-opacity="0.09" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glowCyan)"/>
+  <rect width="1280" height="720" fill="url(#glowPurple)"/>
+
+  <!-- Side neon walls -->
+  <rect x="0" y="0" width="14" height="720" fill="#00E5FF" opacity="0.55"/>
+  <rect x="1266" y="0" width="14" height="720" fill="#A855F7" opacity="0.55"/>
+
+  <!-- Subtle stars / sparks -->
+  <g fill="#FFFFFF" opacity="0.65">
+    <circle cx="140" cy="430" r="2.5"/><circle cx="290" cy="540" r="2"/>
+    <circle cx="1080" cy="460" r="3"/><circle cx="960" cy="580" r="2"/>
+    <circle cx="195" cy="600" r="2"/><circle cx="1150" cy="360" r="2.5"/>
+    <circle cx="80" cy="310" r="2"/><circle cx="1190" cy="590" r="2"/>
+  </g>
+
+  <!-- Row 1: Magenta / Pink bricks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2">
+    <rect x="112" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="246" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="380" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="514" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="648" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="782" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="916" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+    <rect x="1050" y="64" width="122" height="44" rx="8" fill="url(#bPink)"/>
+  </g>
+  <!-- Highlight sheen row 1 -->
+  <g fill="#FFFFFF" opacity="0.22">
+    <rect x="120" y="70" width="106" height="9" rx="4"/><rect x="254" y="70" width="106" height="9" rx="4"/>
+    <rect x="388" y="70" width="106" height="9" rx="4"/><rect x="522" y="70" width="106" height="9" rx="4"/>
+    <rect x="656" y="70" width="106" height="9" rx="4"/><rect x="790" y="70" width="106" height="9" rx="4"/>
+    <rect x="924" y="70" width="106" height="9" rx="4"/><rect x="1058" y="70" width="106" height="9" rx="4"/>
+  </g>
+
+  <!-- Row 2: Purple bricks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2">
+    <rect x="112" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="246" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="380" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="514" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="648" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="782" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="916" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+    <rect x="1050" y="122" width="122" height="44" rx="8" fill="url(#bPurple)"/>
+  </g>
+
+  <!-- Row 3: Electric Blue bricks (gap where one shattered) -->
+  <g stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2">
+    <rect x="112" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+    <rect x="246" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+    <rect x="380" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+    <rect x="514" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+    <rect x="782" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+    <rect x="916" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+    <rect x="1050" y="180" width="122" height="44" rx="8" fill="url(#bBlue)"/>
+  </g>
+
+  <!-- Row 4: Neon Green bricks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2">
+    <rect x="112" y="238" width="122" height="44" rx="8" fill="url(#bGreen)"/>
+    <rect x="246" y="238" width="122" height="44" rx="8" fill="url(#bGreen)"/>
+    <rect x="514" y="238" width="122" height="44" rx="8" fill="url(#bGreen)"/>
+    <rect x="916" y="238" width="122" height="44" rx="8" fill="url(#bGreen)"/>
+    <rect x="1050" y="238" width="122" height="44" rx="8" fill="url(#bGreen)"/>
+  </g>
+
+  <!-- Row 5: Gold bricks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2">
+    <rect x="246" y="296" width="122" height="44" rx="8" fill="url(#bGold)"/>
+    <rect x="380" y="296" width="122" height="44" rx="8" fill="url(#bGold)"/>
+    <rect x="916" y="296" width="122" height="44" rx="8" fill="url(#bGold)"/>
+  </g>
+
+  <!-- Shattering brick particles -->
+  <g filter="url(#neonGlow)">
+    <polygon points="705,212 730,198 738,224 712,232" fill="#38BDF8"/>
+    <polygon points="745,250 765,244 760,268" fill="#4ADE80"/>
+    <polygon points="660,256 686,252 676,274" fill="#FDE047"/>
+    <circle cx="718" cy="240" r="6" fill="#FFFFFF"/>
+    <circle cx="688" cy="222" r="5" fill="#7DF9FF"/>
+    <circle cx="754" cy="212" r="4" fill="#FF55B8"/>
+    <circle cx="732" cy="282" r="5" fill="#4ADE80"/>
+    <circle cx="668" cy="288" r="4" fill="#38BDF8"/>
+  </g>
+
+  <!-- Falling power-up capsule -->
+  <g transform="translate(306, 392)" filter="url(#neonGlow)">
+    <rect x="-32" y="-14" width="64" height="28" rx="14" fill="#1E1B4B" stroke="#00E5FF" stroke-width="3"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="16" fill="#00E5FF">×3</text>
+  </g>
+
+  <!-- Ball comet trail -->
+  <polygon points="592,586 732,334 756,356" fill="url(#trailGrad)"/>
+  <circle cx="642" cy="495" r="14" fill="#00E5FF" opacity="0.22"/>
+  <circle cx="680" cy="436" r="18" fill="#00E5FF" opacity="0.34"/>
+  <circle cx="715" cy="382" r="21" fill="#7DF9FF" opacity="0.5"/>
+
+  <!-- Glowing energy ball -->
+  <g filter="url(#ballGlow)">
+    <circle cx="735" cy="348" r="25" fill="url(#ballGrad)"/>
+    <circle cx="727" cy="340" r="7" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+
+  <!-- Glowing paddle -->
+  <g filter="url(#neonGlow)">
+    <rect x="448" y="600" width="320" height="36" rx="18" fill="url(#paddleGrad)"/>
+    <rect x="466" y="606" width="284" height="9" rx="4.5" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="448" y="600" width="28" height="36" rx="14" fill="#FFFFFF" opacity="0.35"/>
+    <rect x="740" y="600" width="28" height="36" rx="14" fill="#E879F9" opacity="0.5"/>
+  </g>
+
+  <!-- Subtle arc under paddle -->
+  <ellipse cx="608" cy="656" rx="170" ry="12" fill="#00E5FF" opacity="0.22"/>
+
+  <!-- Arcade typography badge -->
+  <g transform="translate(640, 502)">
+    <text x="0" y="0" text-anchor="middle" font-family="Segoe UI, Impact, Arial Black, sans-serif" font-weight="900" font-size="78" letter-spacing="4" fill="#070B1E" opacity="0.6" transform="translate(0,6)">BRICK BREAKER</text>
+    <text x="0" y="0" text-anchor="middle" font-family="Segoe UI, Impact, Arial Black, sans-serif" font-weight="900" font-size="78" letter-spacing="4" fill="#FFFFFF" stroke="#00E5FF" stroke-width="2.5">BRICK BREAKER</text>
+    <text x="0" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="7" fill="#7DF9FF">NEON ARCADE EDITION</text>
+  </g>
+</svg>

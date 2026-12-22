@@ -1,0 +1,32 @@
+# Dependencies & virtualenvs
+node_modules/
+.venv*/
+__pycache__/
+*.pyc
+
+# Secrets, credentials & keys (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*kubeconfig*
+*.credentials
+secrets/
+
+# Generated build, release & test outputs
+build/
+reports/
+coverage/
+*.tar.gz
+*.sha256
+services/leaderboard/data/*.tmp
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

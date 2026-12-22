@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#070B1A">
+  <title>Campus Escape: The Monitor Heist — BediArcade</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a href="/" class="back-btn" aria-label="Back to BediArcade">← BediArcade</a>
+      <div class="game-heading">
+        <h1>Campus Escape</h1>
+        <span class="sub">The Monitor Heist</span>
+      </div>
+      <div class="top-actions" id="topActions">
+        <button type="button" id="muteBtn" class="hud-btn" aria-label="Toggle sound">🔊</button>
+        <button type="button" id="pauseBtn" class="hud-btn" aria-label="Pause game">⏸</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Campus Escape endless runner game canvas"></canvas>
+
+      <!-- Live HUD -->
+      <div class="hud hidden" id="hud">
+        <div class="hud-group">
+          <div class="hud-pill"><span class="lbl">SCORE</span><span id="scoreVal">0</span></div>
+          <div class="hud-pill"><span class="lbl">BEST</span><span id="bestVal">0</span></div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-pill coin-pill">🪙 <span id="coinVal">0</span></div>
+          <div class="hud-pill zone-pill" id="zoneBadge">Courtyard</div>
+        </div>
+        <div class="powerup-bar" id="powerupBar"></div>
+      </div>
+
+      <!-- Skip Intro Button -->
+      <button type="button" id="skipIntroBtn" class="skip-intro-btn hidden">Skip Intro →</button>
+
+      <!-- Start Overlay -->
+      <div class="overlay" id="startOverlay">
+        <div class="card">
+          <div class="tag">★ Flagship Game</div>
+          <h2>Campus Escape:<br><span>The Monitor Heist</span></h2>
+          <p>Swipe a computer lab monitor, dodge benches and campus banners, and outrun the whistle-blowing proctors!</p>
+          <div class="controls-hint">
+            <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Lanes</span>
+            <span><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>Space</kbd> Jump</span>
+            <span><kbd>↓</kbd> / <kbd>S</kbd> Slide</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="playBtn" class="btn btn-primary">▶ Start Heist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="card compact">
+          <h2>Paused</h2>
+          <p>The proctors are catching their breath.</p>
+          <div class="btn-row">
+            <button type="button" id="resumeBtn" class="btn btn-primary">Resume</button>
+            <button type="button" id="restartPauseBtn" class="btn btn-secondary">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="card">
+          <div class="tag danger">Whistle Blown!</div>
+          <h2>Caught by the Proctor!</h2>
+          <p class="caught-quip" id="caughtQuip">Back to lab attendance with you!</p>
+          <div class="stats-grid">
+            <div class="stat"><span>Score</span><strong id="finalScore">0</strong></div>
+            <div class="stat"><span>Distance</span><strong id="finalDist">0m</strong></div>
+            <div class="stat"><span>Coins</span><strong id="finalCoins">0</strong></div>
+            <div class="stat"><span>Best</span><strong id="finalBest">0</strong></div>
+          </div>
+
+          <form id="submitScoreForm" class="score-form">
+            <input type="text" id="playerNameInput" maxlength="24" minlength="2" placeholder="Your arcade tag" required>
+            <button type="submit" id="submitScoreBtn" class="btn btn-secondary">Post Score</button>
+          </form>
+          <div id="submitStatus" class="submit-status"></div>
+
+          <div class="btn-row">
+            <button type="button" id="replayBtn" class="btn btn-primary">↻ Play Again</button>
+            <a href="/" class="btn btn-ghost">Portal</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div class="touch-controls" id="touchControls" aria-label="Touch controls">
+        <button type="button" data-action="left" aria-label="Move left">◀</button>
+        <div class="touch-mid">
+          <button type="button" data-action="jump" aria-label="Jump">▲</button>
+          <button type="button" data-action="slide" aria-label="Slide">▼</button>
+        </div>
+        <button type="button" data-action="right" aria-label="Move right">▶</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

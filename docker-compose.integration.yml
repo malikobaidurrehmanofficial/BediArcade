@@ -1,0 +1,63 @@
+# Isolated Integration Testing Stack — NEVER touches production leaderboard data!
+name: bediarcade-int
+
+services:
+  gateway:
+    image: ${IMAGE_PREFIX:-bediarcade}-gateway:${IMAGE_TAG:-latest}
+    build: { context: ./gateway }
+    ports:
+      - "${INT_PORT:-18080}:80"
+    networks: [int-net]
+    restart: "no"
+
+  campusescape:
+    image: ${IMAGE_PREFIX:-bediarcade}-campusescape:${IMAGE_TAG:-latest}
+    build: { context: ./services/campus-escape }
+    networks: [int-net]
+    restart: "no"
+
+  snake:
+    image: ${IMAGE_PREFIX:-bediarcade}-snake:${IMAGE_TAG:-latest}
+    build: { context: ./services/neon-snake }
+    networks: [int-net]
+    restart: "no"
+
+  flappy:
+    image: ${IMAGE_PREFIX:-bediarcade}-flappy:${IMAGE_TAG:-latest}
+    build: { context: ./services/flappy-dash }
+    networks: [int-net]
+    restart: "no"
+
+  shooter:
+    image: ${IMAGE_PREFIX:-bediarcade}-shooter:${IMAGE_TAG:-latest}
+    build: { context: ./services/space-shooter }
+    networks: [int-net]
+    restart: "no"
+
+  brickbreaker:
+    image: ${IMAGE_PREFIX:-bediarcade}-brickbreaker:${IMAGE_TAG:-latest}
+    build: { context: ./services/brick-breaker }
+    networks: [int-net]
+    restart: "no"
+
+  skystack:
+    image: ${IMAGE_PREFIX:-bediarcade}-skystack:${IMAGE_TAG:-latest}
+    build: { context: ./games/skystack }
+    networks: [int-net]
+    restart: "no"
+
+  leaderboard:
+    image: ${IMAGE_PREFIX:-bediarcade}-leaderboard:${IMAGE_TAG:-latest}
+    build: { context: ./services/leaderboard }
+    environment:
+      - NODE_ENV=test
+      - PORT=3000
+      - DATA_FILE=/tmp/scores.json
+    tmpfs:
+      - /tmp
+    networks: [int-net]
+    restart: "no"
+
+networks:
+  int-net:
+    driver: bridge

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#070B1A">
+  <title>SkyStack — Build Beyond the Clouds | BediArcade</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell" id="gameShell">
+    <header class="topbar">
+      <a href="/" class="back-btn">← BediArcade</a>
+      <div class="title-wrap">
+        <h1>SkyStack</h1>
+        <span class="sub">Build Beyond the Clouds</span>
+      </div>
+      <div class="actions" id="topActions">
+        <button type="button" id="fsBtn" class="icon-btn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+        <button type="button" id="pauseBtn" class="icon-btn" aria-label="Pause game" title="Pause">⏸</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="gameCanvas" width="900" height="600" aria-label="SkyStack tower builder canvas"></canvas>
+
+      <div class="hud hidden" id="hud">
+        <div class="hud-group">
+          <div class="pill">SCORE <strong id="scoreVal">0</strong></div>
+          <div class="pill gold">BEST <strong id="bestVal">0</strong></div>
+          <div class="pill">FLOORS <strong id="floorsVal">0</strong></div>
+          <div class="pill sky">HEIGHT <strong id="heightVal">0m</strong></div>
+        </div>
+        <div class="hud-group">
+          <div class="stab-pill" title="Tower Stability">
+            <span>STAB</span>
+            <div class="stab-track"><div class="stab-fill" id="stabFill"></div></div>
+          </div>
+          <div class="pill lives" id="livesVal">❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <div class="overlay" id="startOverlay">
+        <div class="card">
+          <div class="tag">NEW GAME</div>
+          <h2>SkyStack<br><span>Build Beyond the Clouds</span></h2>
+          <p>Release swinging building blocks from the crane to stack the tallest skyscraper. Land dead-center for <strong>PERFECT!</strong> combos and steady stability.</p>
+          <p class="hint">Space / Click / Tap to Drop · P / Esc to Pause</p>
+          <button type="button" id="playBtn" class="btn btn-primary">🏗️ Start Building</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="card compact">
+          <h2>Paused</h2>
+          <p>The crane is holding steady.</p>
+          <div class="btn-row">
+            <button type="button" id="resumeBtn" class="btn btn-primary">Resume</button>
+            <button type="button" id="restartPauseBtn" class="btn btn-secondary">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="card">
+          <div class="tag danger" id="endTag">Tower Complete</div>
+          <h2 id="endTitle">Game Over</h2>
+          <div class="stats">
+            <div><span>Score</span><strong id="finalScore">0</strong></div>
+            <div><span>Floors</span><strong id="finalFloors">0</strong></div>
+            <div><span>Height</span><strong id="finalHeight">0m</strong></div>
+            <div><span>Best</span><strong id="finalBest">0</strong></div>
+          </div>
+          <form id="submitScoreForm" class="score-form">
+            <input type="text" id="playerNameInput" maxlength="24" minlength="2" placeholder="Your arcade tag" required>
+            <button type="submit" id="submitScoreBtn" class="btn btn-secondary">Post Score</button>
+          </form>
+          <div id="submitStatus" class="status"></div>
+          <div class="btn-row">
+            <button type="button" id="replayBtn" class="btn btn-primary">↻ Build Again</button>
+            <a href="/" class="btn btn-ghost">Portal</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

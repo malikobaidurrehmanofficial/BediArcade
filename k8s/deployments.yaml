@@ -1,0 +1,278 @@
+# BediArcade — 8 Independent Kubernetes Deployments
+# Stateless services use RollingUpdate; JSON-backed leaderboard uses Recreate + 1 replica.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: bediarcade
+  labels: { app: gateway, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata: { labels: { app: gateway } }
+    spec:
+      containers:
+        - name: gateway
+          image: bediarcade-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d/bediarcade.conf
+              subPath: bediarcade.conf
+              readOnly: true
+          readinessProbe:
+            httpGet: { path: /api/health/gateway, port: 80 }
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health/gateway, port: 80 }
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 128Mi }
+      volumes:
+        - name: nginx-conf
+          configMap: { name: gateway-nginx-config }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campusescape
+  namespace: bediarcade
+  labels: { app: campusescape, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: campusescape } }
+  template:
+    metadata: { labels: { app: campusescape } }
+    spec:
+      containers:
+        - name: campusescape
+          image: bediarcade-campusescape:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          readinessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 150m, memory: 96Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snake
+  namespace: bediarcade
+  labels: { app: snake, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: snake } }
+  template:
+    metadata: { labels: { app: snake } }
+    spec:
+      containers:
+        - name: snake
+          image: bediarcade-snake:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          readinessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 150m, memory: 96Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flappy
+  namespace: bediarcade
+  labels: { app: flappy, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: flappy } }
+  template:
+    metadata: { labels: { app: flappy } }
+    spec:
+      containers:
+        - name: flappy
+          image: bediarcade-flappy:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          readinessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 150m, memory: 96Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shooter
+  namespace: bediarcade
+  labels: { app: shooter, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: shooter } }
+  template:
+    metadata: { labels: { app: shooter } }
+    spec:
+      containers:
+        - name: shooter
+          image: bediarcade-shooter:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          readinessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 150m, memory: 96Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brickbreaker
+  namespace: bediarcade
+  labels: { app: brickbreaker, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: brickbreaker } }
+  template:
+    metadata: { labels: { app: brickbreaker } }
+    spec:
+      containers:
+        - name: brickbreaker
+          image: bediarcade-brickbreaker:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          readinessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 150m, memory: 96Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skystack
+  namespace: bediarcade
+  labels: { app: skystack, app.kubernetes.io/part-of: bediarcade }
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector: { matchLabels: { app: skystack } }
+  template:
+    metadata: { labels: { app: skystack } }
+    spec:
+      containers:
+        - name: skystack
+          image: bediarcade-skystack:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80, name: http }]
+          readinessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 150m, memory: 96Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leaderboard
+  namespace: bediarcade
+  labels: { app: leaderboard, app.kubernetes.io/part-of: bediarcade }
+spec:
+  # MUST remain 1 replica while using JSON file storage (prevents concurrent write races)
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector: { matchLabels: { app: leaderboard } }
+  template:
+    metadata: { labels: { app: leaderboard } }
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: leaderboard
+          image: bediarcade-leaderboard:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 3000, name: http }]
+          env:
+            - { name: NODE_ENV, value: production }
+            - { name: PORT, value: "3000" }
+            - { name: DATA_FILE, value: /app/data/scores.json }
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          readinessProbe:
+            httpGet: { path: /health, port: 3000 }
+            initialDelaySeconds: 4
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 3000 }
+            initialDelaySeconds: 12
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: 300m, memory: 256Mi }
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: leaderboard-data-pvc
